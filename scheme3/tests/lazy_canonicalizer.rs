@@ -326,8 +326,12 @@ fn glm_split_and_ignore_merges_match_native_hf_token_ids() {
 #[test]
 fn deepseek_v41_split_sequence_matches_native_hf_token_ids() {
     const NUMBER_PATTERN: &str = r"\p{N}{1,3}";
-    const CJK_PATTERN: &str = r"[一-鿿぀-ヿ゠-ヿ]+";
-    const WORD_PATTERN: &str = r##"[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~][A-Za-z]+|[^\r\n\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+| ?[\p{P}\p{S}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"##;
+    const CJK_PATTERN: &str = r"[一-龥぀-ゟ゠-ヿ]+";
+    const WORD_PATTERN: &str = concat!(
+        r##"[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~][A-Za-z]+|[^"##,
+        "\r\n",
+        r##"\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+| ?[\p{P}\p{S}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"##
+    );
 
     for permutation in [identity(), reverse()] {
         let mut native: Value = serde_json::from_slice(&native_tokenizer_json()).unwrap();

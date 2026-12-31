@@ -60,13 +60,17 @@ const GLM_BRANCHES: [&str; 7] = [
 ];
 const DEEPSEEK_V41_PROGRAM: &str = "deepseek-v41-split-bytelevel-bpe-v1";
 const DEEPSEEK_V41_NUMBER_PATTERN: &str = r"\p{N}{1,3}";
-const DEEPSEEK_V41_CJK_PATTERN: &str = r"[一-鿿぀-ヿ゠-ヿ]+";
-const DEEPSEEK_V41_WORD_PATTERN: &str = r##"[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~][A-Za-z]+|[^\r\n\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+| ?[\p{P}\p{S}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"##;
+const DEEPSEEK_V41_CJK_PATTERN: &str = r"[一-龥぀-ゟ゠-ヿ]+";
+const DEEPSEEK_V41_WORD_PATTERN: &str = concat!(
+    r##"[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~][A-Za-z]+|[^"##,
+    "\r\n",
+    r##"\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+| ?[\p{P}\p{S}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"##
+);
 const DEEPSEEK_V41_BRANCHES: [&str; 8] = [
     DEEPSEEK_V41_NUMBER_PATTERN,
     DEEPSEEK_V41_CJK_PATTERN,
     r##"[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~][A-Za-z]+"##,
-    r"[^\r\n\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+",
+    concat!(r"[^", "\r\n", r"\p{L}\p{P}\p{S}]?[\p{L}\p{M}]+"),
     r" ?[\p{P}\p{S}]+[\r\n]*",
     r"\s*[\r\n]+",
     r"\s+",
